@@ -1,25 +1,13 @@
-// 1. Afficher ou masquer le mot de passe
 const inputPassword = document.getElementById("login-password");
-const btnToggle = document.getElementById("toggle-password");
-
-btnToggle.addEventListener("click", function () {
-    if (inputPassword.type === "password") {
-        inputPassword.type = "text";
-    } else {
-        inputPassword.type = "password";
-    }
-});
-
 // 2. Inscription (Sign up)
 const formRegister = document.getElementById("form-register");
 
 formRegister.addEventListener("submit", function (event) {
-    event.preventDefault();
+  event.preventDefault();
 
-    const nom = document.getElementById("register-nom").value.trim();
-    const email = document.getElementById("register-email").value.trim();
-    const password = document.getElementById("register-password").value.trim();
-
+  const nom = document.getElementById("register-nom").value.trim();
+  const email = document.getElementById("register-email").value.trim();
+  const password = document.getElementById("register-password").value.trim();
     if (nom === "" || email === "" || password === "") {
         alert("Veuillez remplir tous les champs.");
         return;
