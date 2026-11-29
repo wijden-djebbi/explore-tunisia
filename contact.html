@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Tunisia - Contact</title>
+    <link rel="stylesheet" href="../test dev web/style.css">
+    <link rel="icon" type="image/png" href="../test dev web/images/logo.jpg">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html"><strong>Explore Tunisia</strong></a>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="circuits.html">Circuits &amp; Hôtels</a></li>
+                <li><a href="reservation.html">Réservation</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Connexion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container page-content">
+        <section class="page-entete">
+            <h1>Contactez-Nous</h1>
+            <p>Une question sur un circuit, un tarif de groupe ou un séjour sur mesure ? Notre équipe vous répond
+                rapidement.</p>
+        </section>
+
+        <section class="contact-layout">
+            <div class="infos-contact">
+                <h2>Coordonnées</h2>
+                <p><strong>Projet :</strong> Explore Tunisia — Département des Technologies de l'Informatique, ISET Béja
+                </p>
+                <p><strong>Adresse :</strong> Campus Universitaire, Béja, Tunisie</p>
+                <p><strong>Téléphone :</strong> +216 78 440 000</p>
+                <p><strong>E-mail :</strong> contact@exploretunisia.tn</p>
+                <p><strong>Horaires :</strong> Du lundi au samedi, 08h30 – 17h30</p>
+            </div>
+
+            <div class="formulaire-carte">
+                <h2>Envoyer un message</h2>
+                <form action="#" method="post" class="form-grid" id="form-contact">
+                    <div class="champ-groupe">
+                        <label for="contact-nom">Nom complet</label>
+                        <input type="text" id="contact-nom" name="contact-nom" placeholder="Votre nom" required>
+                    </div>
+
+                    <div class="champ-groupe">
+                        <label for="contact-email">Adresse e-mail</label>
+                        <input type="email" id="contact-email" name="contact-email" placeholder="vous@exemple.tn"
+                            required>
+                    </div>
+
+                    <div class="champ-groupe champ-complet">
+                        <label for="sujet">Sujet</label>
+                        <input type="text" id="sujet" name="sujet"
+                            placeholder="Ex. : Informations sur le camping à Nefza ou Bou Hertma" required>
+                    </div>
+
+                    <div class="champ-groupe champ-complet">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Écrivez votre message ici..."
+                            required></textarea>
+                    </div>
+
+                    <div class="champ-complet actions-form">
+                        <button type="submit" class="btn-principal">Envoyer le message</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-bas">
+            <p>&copy; 2026 Explore Tunisia - ISET Béja</p>
+        </div>
+    </footer>
+    <script src="js/contact.js"></script>
+</body>
+
+</html>

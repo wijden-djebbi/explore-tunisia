@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Tunisia - Réservation</title>
+    <link rel="stylesheet" href="../test dev web/style.css">
+    <link rel="icon" type="image/png" href="../test dev web/images/logo.jpg">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html"><strong>Explore Tunisia</strong></a>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="circuits.html">Circuits &amp; Hôtels</a></li>
+                <li><a href="reservation.html">Réservation</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Connexion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container page-content">
+        <section class="page-entete">
+            <h1>Réserver Votre Séjour</h1>
+            <p>Choisissez votre destination, votre formule et vos dates pour préparer votre séjour en Tunisie.</p>
+        </section>
+
+        <section class="formulaire-carte">
+            <form action="#" method="post" class="form-grid" id="form-reservation">
+                <div class="champ-groupe">
+                    <label for="destination">Destination</label>
+                    <select id="destination" name="destination" required>
+                        <option value="">-- Choisir une destination --</option>
+                        <option value="beja">Béja (Nefza, Dougga, Djebba, Cap Négro, Zweraa, Halq El Oued)</option>
+                        <option value="jendouba">Jendouba (Tabarka, Aïn Draham, Bou Hertma, Bulla Regia, Berkoukech)</option>
+                        <option value="nabeul">Nabeul (Hammamet, Nabeul, Kélibia, Kerkouane, El Haouaria, Korbous)</option>
+                        <option value="tunis">Tunis (Médina, Zitouna, Bardo, Sidi Bou Saïd, La Marsa, Gammarth)</option>
+                        <option value="tozeur">Tozeur (Sahara, Chak Wak, Chebika, Ouled El Hadef, Oasis)</option>
+                    </select>
+                </div>
+
+                <div class="champ-groupe">
+                    <label for="formule">Formule souhaitée</label>
+                    <select id="formule" name="formule" required>
+                        <option value="">-- Choisir une formule --</option>
+                        <option value="journee">Pass / Excursion 1 Jour (85 DT – 115 DT)</option>
+                        <option value="weekend">Séjour 2 Jours / 1 Nuit (170 DT – 230 DT)</option>
+                        <option value="integral">Séjour Intégral 3 Jours / 2 Nuits (310 DT – 370 DT)</option>
+                    </select>
+                </div>
+
+                <div class="champ-groupe">
+                    <label for="hebergement">Type d'hébergement</label>
+                    <select id="hebergement" name="hebergement" required>
+                        <option value="">-- Choisir une option --</option>
+                        <option value="camping">Camping / Campement nature (dès 65 DT / nuit)</option>
+                        <option value="hotel">Hôtel / Résidence (dès 130 DT / nuit)</option>
+                        <option value="maison-hotes">Maison d'hôtes / Oasis (dès 145 DT / nuit)</option>
+                        <option value="sans-hebergement">Sans hébergement (excursion journée)</option>
+                    </select>
+                </div>
+
+                <div class="champ-groupe">
+                    <label for="date-depart">Date de départ</label>
+                    <input type="date" id="date-depart" name="date-depart" required>
+                </div>
+
+                <div class="champ-groupe">
+                    <label for="personnes">Nombre de voyageurs</label>
+                    <input type="number" id="personnes" name="personnes" min="1" max="30" value="1" required>
+                </div>
+
+                <div class="champ-groupe">
+                    <label for="telephone">Téléphone</label>
+                    <input type="tel" id="telephone" name="telephone" placeholder="Ex. : +216 20 000 000" required>
+                </div>
+
+                <div class="champ-groupe">
+                    <label for="nom-complet">Nom et prénom</label>
+                    <input type="text" id="nom-complet" name="nom-complet" placeholder="Votre nom complet" required>
+                </div>
+
+                <div class="champ-groupe">
+                    <label for="email">Adresse e-mail</label>
+                    <input type="email" id="email" name="email" placeholder="exemple@domaine.tn" required>
+                </div>
+
+                <div class="champ-groupe champ-complet">
+                    <label for="remarques">Remarques ou préférences</label>
+                    <textarea id="remarques" name="remarques" rows="4" placeholder="Précisez vos préférences (camping, visites guidées, repas...)"></textarea>
+                </div>
+
+                <div class="champ-complet actions-form">
+                    <button type="submit" class="btn-principal">Envoyer la réservation</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-bas">
+            <p>&copy; 2026 Explore Tunisia - ISET Béja</p>
+        </div>
+    </footer>
+    <script src="js/reservation.js"></script>
+</body>
+</html>

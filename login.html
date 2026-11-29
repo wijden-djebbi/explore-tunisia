@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Tunisia - Connexion</title>
+    <link rel="stylesheet" href="../test dev web/style.css">
+    <link rel="icon" type="image/png" href="../test dev web/images/logo.jpg">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html"><strong>Explore Tunisia</strong></a>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="circuits.html">Circuits &amp; Hôtels</a></li>
+                <li><a href="reservation.html">Réservation</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Connexion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container page-content login-wrapper">
+        <section class="formulaire-carte login-box">
+            <h1>Connexion</h1>
+            <p class="login-sous-titre">Connectez-vous pour accéder à votre espace voyageur et suivre vos réservations.
+            </p>
+
+            <form action="#" method="post" class="form-pile" id="form-login">
+                <div class="champ-groupe">
+                    <label for="login-email">Adresse e-mail</label>
+                    <input type="email" id="login-email" name="login-email" placeholder="nom@exemple.tn" required>
+                </div>
+
+                <div class="champ-groupe">
+                    <label for="login-password">Mot de passe</label>
+                    <div class="champ-mot-de-passe">
+                        <input type="password" id="login-password" name="login-password" placeholder="••••••••"
+                            required>
+                        <button type="button" class="btn-oeil" id="toggle-password"
+                            aria-label="Afficher ou masquer le mot de passe" aria-pressed="false">
+                            &#128065;
+                        </button>
+                    </div>
+                </div>
+
+                <div class="options-connexion">
+                    <label class="case-cocher">
+                        <input type="checkbox" name="souvenir">
+                        <span>Se souvenir de moi</span>
+                    </label>
+                    <a href="contact.html" class="lien-secondaire">Mot de passe oublié ?</a>
+                </div>
+
+                <button type="submit" class="btn-principal btn-pleine-largeur">Se connecter</button>
+            </form>
+            <form id="form-register">
+                <div class="carte-connexion">
+                    <h2>Créer un compte (Inscription)</h2>
+                    <form action="#" method="post" class="form-pile" id="form-register">
+                        <div class="champ-groupe">
+                            <label for="register-nom">Nom complet</label>
+                            <input type="text" id="register-nom" name="register-nom" placeholder="Votre nom et prénom"
+                                required>
+                        </div>
+
+                        <div class="champ-groupe">
+                            <label for="register-email">Adresse e-mail</label>
+                            <input type="email" id="register-email" name="register-email" placeholder="nom@exemple.tn"
+                                required>
+                        </div>
+
+                        <div class="champ-groupe">
+                            <label for="register-password">Mot de passe</label>
+                            <input type="password" id="register-password" name="register-password"
+                                placeholder="••••••••" required>
+                        </div>
+
+                        <button type="submit" class="btn-principal btn-pleine-largeur">S'inscrire</button>
+                    </form>
+                </div>
+            </form>
+
+            <p class="login-pied">
+                Pas encore de compte ? <a href="reservation.html" class="lien-secondaire">Réserver directement un
+                    séjour</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-bas">
+            <p>&copy; 2026 Explore Tunisia - ISET Béja</p>
+        </div>
+    </footer>
+    <script>
+        const btnOeil = document.getElementById("toggle-password");
+        const inputMdp = document.getElementById("login-password");
+
+        btnOeil.addEventListener("click", function () {
+            const estCache = inputMdp.type === "password";
+            inputMdp.type = estCache ? "text" : "password";
+            btnOeil.setAttribute("aria-pressed", String(estCache));
+            btnOeil.innerHTML = estCache ? "&#128584;" : "&#128065;";
+        });
+    </script>
+    <script src="js/login.js"></script>
+</body>
+
+</html>
