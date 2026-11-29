@@ -1,0 +1,732 @@
+/* =========================================================
+   1. VARIABLES & BASE
+   ========================================================= */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+:root {
+    --primary: #1A237E;
+    --secondary: #2457A7;
+    --accent: #F28C28;
+    --bg-light: #f8f9fa;
+    --text-dark: #2c3e50;
+    --white: #ffffff;
+    --border: #e0e0e0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin-inline: auto;
+    padding: 20px;
+}
+
+/* =========================================================
+   2. MENU DE NAVIGATION (Flexbox)
+   ========================================================= */
+header {
+    background-color: var(--primary);
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin-inline: auto;
+    padding: 15px 20px;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+}
+
+nav a strong {
+    font-size: 1.3rem;
+}
+
+nav ul {
+    display: flex;
+    list-style-type: none;
+    gap: 15px;
+}
+
+nav ul a {
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+nav ul a:hover {
+    background-color: var(--secondary);
+}
+
+/* =========================================================
+   3. BANNIÈRE HERO & BARRE DE RECHERCHE
+   ========================================================= */
+.banniere {
+    background-color: var(--secondary);
+    color: var(--white);
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.banniere-contenu {
+    max-width: 800px;
+    margin-inline: auto;
+}
+
+.banniere h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.banniere p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.barre-recherche {
+    display: flex;
+    flex-direction: row;
+    background-color: var(--white);
+    padding: 15px;
+    border-radius: 8px;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: left;
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.champ label {
+    font-size: 0.8rem;
+    color: #555;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.champ input {
+    border: 1px solid #ccc;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.btn-recherche {
+    background-color: var(--accent);
+    color: var(--white);
+    padding: 0 25px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-recherche:hover {
+    background-color: #d97616;
+}
+
+/* =========================================================
+   4. GALERIE DES DESTINATIONS (CSS Grid)
+   ========================================================= */
+.container h2 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin: 20px 0;
+    text-align: center;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background-color: #dce8f3;
+    /* Couleur de fond en attendant tes vraies photos */
+}
+
+.card h3 {
+    font-size: 1.25rem;
+    color: var(--primary);
+    margin: 15px 15px 8px 15px;
+}
+
+.card p {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 0 15px 15px 15px;
+    flex-grow: 1;
+}
+
+.card a {
+    background-color: var(--secondary);
+    color: var(--white);
+    text-align: center;
+    padding: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.card a:hover {
+    background-color: var(--primary);
+}
+
+/* =========================================================
+   5. PIED DE PAGE
+   ========================================================= */
+footer {
+    background-color: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+/* =========================================================
+   6. RESPONSIVE (Media Queries)
+   ========================================================= */
+@media (min-width: 600px) {
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1000px) {
+    .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+
+    nav,
+    .barre-recherche {
+        flex-direction: column;
+    }
+}
+
+/* =========================================================
+   STYLE DE LA PAGE CIRCUITS (Galerie & Tableaux)
+   ========================================================= */
+.circuits-page h1 {
+    color: var(--primary);
+    text-align: center;
+    margin-top: 20px;
+    font-size: 2.2rem;
+}
+
+.intro-page {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.circuit-section {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.circuit-section h2 {
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-size: 1.6rem;
+}
+
+/* Galerie multi-photos (Grid simple à 3 colonnes) */
+.multi-photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.multi-photos img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background-color: #dce8f3;
+}
+
+.circuit-infos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.activites ul {
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.activites li {
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+/* Tableaux de prix sémantiques */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: var(--white);
+}
+
+th,
+td {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+th {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-tableau {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--white);
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+.btn-tableau:hover {
+    background-color: #d97616;
+}
+
+/* Responsive pour les circuits sur mobile */
+@media (max-width: 768px) {
+
+    .multi-photos,
+    .circuit-infos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   PAGE CIRCUITS & HÔTELS
+   ========================================================= */
+.page-content {
+    margin-top: 30px;
+    margin-bottom: 50px;
+}
+
+.page-entete {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.page-entete h1 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    margin-bottom: 10px;
+}
+
+.page-entete p {
+    color: #555;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+
+.catalogue-section h2 {
+    color: var(--primary);
+    font-size: 1.5rem;
+    margin-bottom: 18px;
+}
+
+.catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.catalogue-card,
+.hebergement-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.catalogue-card h3,
+.hebergement-card h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.catalogue-card p,
+.hebergement-card p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.badge-prix {
+    align-self: flex-start;
+    background-color: #eef4fb;
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.btn-carte {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 10px 18px;
+    text-align: center;
+    transition: background-color 0.25s ease;
+}
+
+.btn-carte:hover {
+    background-color: #d97616;
+}
+
+@media (max-width: 900px) {
+
+    .catalogue-grid,
+    .hebergements-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   PAGE RÉSERVATION
+   ========================================================= */
+.formulaire-carte {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.champ-groupe {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.champ-groupe label {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #222;
+}
+
+.champ-groupe input,
+.champ-groupe select,
+.champ-groupe textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background-color: var(--white);
+}
+
+.champ-groupe input:focus,
+.champ-groupe select:focus,
+.champ-groupe textarea:focus {
+    outline: 2px solid var(--primary);
+    border-color: var(--primary);
+}
+
+.champ-complet {
+    grid-column: 1 / -1;
+}
+
+.actions-form {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .actions-form .btn-principal {
+        width: 100%;
+    }
+}
+
+.btn-principal {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--white);
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 22px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.25s ease;
+}
+
+.btn-principal:hover {
+    background-color: #d97616;
+}
+
+/* =========================================================
+   PAGE CONTACT
+   ========================================================= */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.infos-contact {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.infos-contact h2,
+.formulaire-carte h2 {
+    color: var(--primary);
+    margin-bottom: 14px;
+}
+
+.infos-contact p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 900px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   PAGE CONNEXION
+   ========================================================= */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 55vh;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 440px;
+}
+
+.login-box h1 {
+    color: var(--primary);
+    font-size: 1.85rem;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.login-sous-titre {
+    text-align: center;
+    font-size: 0.92rem;
+    color: #555;
+    margin-bottom: 22px;
+    line-height: 1.45;
+}
+
+.form-pile {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.options-connexion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.case-cocher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.case-cocher input[type="checkbox"] {
+    width: auto;
+}
+
+.lien-secondaire {
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.lien-secondaire:hover {
+    text-decoration: underline;
+}
+
+.btn-pleine-largeur {
+    width: 100%;
+    margin-top: 4px;
+}
+
+.login-pied {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* Masque l'œil natif d'Edge pour éviter les doublons */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+.champ-mot-de-passe {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.champ-mot-de-passe input {
+    flex: 1;
+}
+
+.btn-oeil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.05rem;
+    color: var(--primary);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-oeil:hover {
+    background-color: #eef4fb;
+    border-color: var(--primary);
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    nav ul a {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    /* Force les grilles (cartes, circuits, formulaires) à passer sur 1 seule colonne */
+    .circuits-grid,
+    .destinations-grid,
+    .grille-cartes,
+    .form-grid,
+    [class*="grid"] {
+        grid-template-columns: 1fr;
+    }
+
+}
