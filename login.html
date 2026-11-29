@@ -41,10 +41,6 @@
                     <div class="champ-mot-de-passe">
                         <input type="password" id="login-password" name="login-password" placeholder="••••••••"
                             required>
-                        <button type="button" class="btn-oeil" id="toggle-password"
-                            aria-label="Afficher ou masquer le mot de passe" aria-pressed="false">
-                            &#128065;
-                        </button>
                     </div>
                 </div>
 
@@ -97,17 +93,6 @@
             <p>&copy; 2026 Explore Tunisia - ISET Béja</p>
         </div>
     </footer>
-    <script>
-        const btnOeil = document.getElementById("toggle-password");
-        const inputMdp = document.getElementById("login-password");
-
-        btnOeil.addEventListener("click", function () {
-            const estCache = inputMdp.type === "password";
-            inputMdp.type = estCache ? "text" : "password";
-            btnOeil.setAttribute("aria-pressed", String(estCache));
-            btnOeil.innerHTML = estCache ? "&#128584;" : "&#128065;";
-        });
-    </script>
     <script src="js/login.js"></script>
 </body>
 
