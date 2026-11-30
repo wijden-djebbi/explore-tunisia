@@ -1,5 +1,4 @@
 const inputPassword = document.getElementById("login-password");
-// 2. Inscription (Sign up)
 const formRegister = document.getElementById("form-register");
 
 formRegister.addEventListener("submit", function (event) {
