@@ -669,36 +669,9 @@ input[type="password"]::-ms-reveal,
 input[type="password"]::-ms-clear {
     display: none;
 }
-
-.champ-mot-de-passe {
-    display: flex;
-    align-items: stretch;
-    gap: 8px;
-}
-
 .champ-mot-de-passe input {
     flex: 1;
 }
-
-.btn-oeil {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 14px;
-    background-color: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 1.05rem;
-    color: var(--primary);
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.btn-oeil:hover {
-    background-color: #eef4fb;
-    border-color: var(--primary);
-}
-
 @media (max-width: 768px) {
     nav {
         flex-direction: column;
